@@ -6,7 +6,7 @@ Bring a working local checkout and the project presentation. Run the commands be
 
 | Time | What to show | What to explain |
 | --- | --- | --- |
-| 0:00–1:00 | Start the browser arcade, steer through a junction, and enable **Show ghost search paths**. If the ESP32 passes the bench checks, demonstrate pause and algorithm selection with its buttons. | The ESP32 sends inputs over USB. The browser runs the four ghosts’ searches. |
+| 0:00–1:00 | Start the browser arcade, steer through a junction, and enable **Show paths**. If the ESP32 passes the bench checks, demonstrate pause and algorithm selection with its buttons. | The ESP32 sends inputs over USB. The browser runs the four ghosts’ searches. |
 | 1:00–2:00 | Open the Pygame comparison with F1 or run `python -m maze_chase --compare`. | BFS uses 2 moves at cost 8. UCS uses 4 moves at cost 4. Set `--depth 1` to show where depth-limited search stops. |
 | 2:00–3:45 | Run `python -m maze_chase --learn` and show the validation table and test summary. | Explain the state, action, reward, and Q-table update. Explain how grid search selects between settings and why the test starting cells stay out of selection. |
 | 3:45–5:00 | Compare the trained ghost, random movement, and BFS. Show one challenge and its proposed solution. | The trained ghost matched BFS for a stationary target. A moving target needs a richer state and its own test. Demonstrate the keyboard fallback if needed. |

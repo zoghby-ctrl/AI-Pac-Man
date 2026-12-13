@@ -1,6 +1,6 @@
 # Pac-Man Search Arcade with ESP32
 
-Extract the full ZIP. Open `PacmanController/PacmanController.ino` in Arduino IDE and `pacman_game/index.html` in desktop Chrome or Edge. Keep `esp32_serial.js` beside `index.html`. The package includes the source Python console game, audio files, and sound-generation tool. USB control is in the browser game.
+Extract the full ZIP. Open `PacmanController/PacmanController.ino` in Arduino IDE and `pacman_game/index.html` in desktop Chrome or Edge. Keep `esp32_serial.js` beside `index.html`. The browser game uses the board from maze_chase/maze.py. Violet tiles cost 7 to enter and ordinary squares cost 1. The default depth limit is 8.
 
 ## Wire the controller
 
@@ -60,9 +60,9 @@ If all three switches stay at 1, check continuity from the ESP32 GND pin to the 
    ```
 
 2. On a fresh game, press **Start**. The yellow LED should come on and the player should move right automatically, collecting dots for 10 points each. Tilt the stick toward a side corridor before reaching it to queue the turn. Rolling straight from one direction into another also works with the updated sketch.
-3. Press **Start** again. The yellow LED should go off and turns should stop. Press **Start** to resume. After a win, loss, or Quit, **Start** begins a new round.
-4. Blinky is the first selected ghost. Press the **Algorithm** button repeatedly. The setting cycles through BFS (red), DFS (blue), DLS (pink/white), UCS (green), Greedy, and A*. The page shows Greedy and A* by name and their four algorithm LEDs stay off. Clicking the joystick selects the next ghost in the order Blinky, Pinky, Inky, Clyde. The selected ghost and algorithm appear beside the connection status.
-5. Test **Disconnect ESP32**. The LEDs should go off and an active round should pause. Press Space to resume keyboard play. With a dropped connection the firmware clears the LEDs after five seconds. The **Sound effects** checkbox also controls the physical buzzer during the game.
+3. Press **Start** again. The yellow LED should go off and turns should stop. Press **Start** to resume. After a win, loss, or End game, **Start** begins a new round.
+4. Blinky is the first selected ghost. Press the **Algorithm** button repeatedly. The setting cycles through BFS (red), DFS (blue), DLS (pink/white), and UCS (green), then returns to BFS. Clicking the joystick selects the next ghost in the order Blinky, Pinky, Inky, Clyde. The selected ghost and algorithm appear beside the connection status.
+5. Test **Disconnect ESP32**. The LEDs should go off and an active round should pause. Press Space to resume keyboard play. With a dropped connection the firmware clears the LEDs after five seconds. The **Sound effects** button also controls the physical buzzer during the game.
 
 ## USB serial protocol
 

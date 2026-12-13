@@ -1,16 +1,18 @@
 # Pac-Man Search Arcade
 
-Steer Pac-Man through the maze while four ghosts plan their routes. Each ghost has its own target and search algorithm. Enable **Show ghost search paths**, change one ghost’s algorithm, and watch how its route changes.
+Steer Pac-Man through the maze while four ghosts plan their routes. Each ghost has its own target and search algorithm. Enable **Show paths**, change one ghost’s algorithm, and watch how its route changes.
 
-[Download the browser arcade](https://github.com/zoghby-ctrl/ai-pacman-esp32/releases/download/arcade-v1/Pacman_Arcade_ESP32.zip) · [ESP32 wiring and setup](arcade/SETUP.md) · [Pygame desktop guide](docs/desktop.md)
+[Download the browser arcade](https://github.com/zoghby-ctrl/ai-pacman-esp32/releases/download/arcade-v2/Pacman_Arcade_ESP32.zip) · [ESP32 wiring and setup](arcade/SETUP.md) · [Pygame desktop guide](docs/desktop.md)
 
 ![Browser arcade showing the maze and the search algorithms for Blinky, Pinky, Inky, and Clyde](docs/images/arcade.png)
+
+The arcade uses the same 19 × 13 maze, pellet positions and movement costs as the Python desktop game. Blinky starts on the desktop ghost’s square. Three more ghosts provide the other search demonstrations. The board has 126 pellets and seven violet tiles.
 
 ## Play the browser arcade
 
 1. Extract the arcade ZIP and open `pacman_game/index.html` in desktop Chrome or Edge. From a Git checkout, open `arcade/pacman_game/index.html`.
 2. Press **Space** to start. Steer with **WASD** or the **arrow keys**. You can queue a turn before a junction.
-3. Open **Keyboard algorithm settings** to change a ghost’s search. Choose breadth-first, depth-first, depth-limited, uniform-cost, greedy best-first, or A*.
+3. Choose BFS, DFS, DLS, or UCS beside each ghost. Open the history icon to see its latest searches. On a touch screen, swipe on the maze or use the arrow buttons.
 
 ### Play with the ESP32
 
@@ -23,7 +25,7 @@ Upload `PacmanController/PacmanController.ino` from the ZIP using Arduino IDE. C
 | Click joystick (GPIO32) | Select the next ghost |
 | Press Algorithm (GPIO26) | Cycle the selected ghost’s search algorithm |
 
-The yellow LED indicates active play. For the selected ghost, BFS lights red, DFS lights blue, DLS lights pink or white, and UCS lights green. Greedy and A* appear by name on screen.
+The yellow LED indicates active play. For the selected ghost, BFS lights red, DFS lights blue, DLS lights pink or white, and UCS lights green.
 
 ## Compare search algorithms in Python
 

@@ -10,7 +10,7 @@ python -m maze_chase --learn
 
 ## Graph search and route optimization
 
-The comparison fixes the start, goal, and neighbor order. Moving onto the violet cell costs 7. All other moves cost 1.
+The `--compare` command uses a small example maze with a fixed start, goal, and neighbor order. Moving onto the violet cell costs 7. All other moves cost 1.
 
 | Search | Moves | Cost | Expanded nodes |
 | --- | ---: | ---: | ---: |
@@ -19,7 +19,22 @@ The comparison fixes the start, goal, and neighbor order. Moving onto the violet
 | Depth-limited, limit 8 | 4 | 4 | 5 |
 | Uniform-cost | 4 | 4 | 5 |
 
-Breadth-first search minimizes the number of moves. Uniform-cost search minimizes total traversal cost with positive edge weights. At depth limit 1, depth-limited search visits 3 nodes and reports no route within the limit. The browser edition also offers Greedy and A* paths on its arcade maze. [Weighted maze and costs](../maze_chase/maze.py) · [Search implementation](../maze_chase/search.py)
+Breadth-first search minimizes the number of moves. Uniform-cost search minimizes total traversal cost with positive edge weights. At depth limit 1, depth-limited search visits 3 nodes and reports no route within the limit.
+
+## Results on the shared game maze
+
+The browser and Pygame editions share a 19 × 13 board. Each of 128 walkable squares has 127 other possible destinations. Counting both directions gives **16,256 start–goal pairs per algorithm**. The earlier 4,556-pair benchmark used the separate 68-square Python console maze.
+
+| Search | Routes found | Mean moves | Mean cost | Mean nodes expanded |
+| --- | ---: | ---: | ---: | ---: |
+| BFS | 16,256 | 10.45 | 19.65 | 65.00 |
+| DFS | 16,256 | 48.72 | 69.95 | 65.00 |
+| DLS (limit 8) | 6,274 | 6.06 | 10.65 | 76.51 |
+| UCS | 16,256 | 11.91 | 14.27 | 65.00 |
+
+**UCS took about 1.46 extra moves on average and saved 5.37 cost units compared with BFS.** A detour can avoid a violet square that costs 7 to enter. DLS reached only 38.6% of destinations within its eight-move limit, so its shorter average reflects a smaller set of routes.
+
+To reproduce the table, take all ordered pairs of distinct cells from `GAME_MAZE.cells("PG.~")` in [maze.py](../maze_chase/maze.py). For each pair and algorithm, call [search](../maze_chase/search.py) with `GAME_MAZE.neighbors` and the default depth limit. Average steps and cost over successful routes only. Average expanded nodes over all 16,256 attempts, including failed searches. The count includes the goal when reached. DLS can visit the same cell along different branches.
 
 ## Q-learning on the desktop maze
 
