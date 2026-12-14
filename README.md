@@ -1,5 +1,5 @@
 # Pac-Man Search Arcade
-
+  
 Steer Pac-Man through the maze while four ghosts plan their routes. Each ghost has its own target and search algorithm. Enable **Show paths**, change one ghost’s algorithm, and watch how its route changes.
 
 [Download the browser arcade](https://github.com/zoghby-ctrl/ai-pacman-esp32/releases/download/arcade-v2/Pacman_Arcade_ESP32.zip) · [ESP32 wiring and setup](arcade/SETUP.md) · [Pygame desktop guide](docs/desktop.md)
